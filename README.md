@@ -1,49 +1,18 @@
-// Ebike Regenerative Braking Energy Monitor
-// Measures recovered energy during braking
+# E-Bike Regenerative Braking Energy Monitor
 
-const int voltagePin = A0;
-const int currentPin = A1;
+This project measures the energy recovered during regenerative braking in an electric bike. By monitoring battery voltage and charging current during braking, the system calculates recovered energy and displays it for efficiency analysis.
 
-float recoveredEnergy = 0;
-unsigned long lastTime;
+## Features
+- Measures braking energy recovery
+- Calculates recovered watt-hours
+- Useful for efficiency testing of regenerative systems
+- Simple monitoring prototype
 
-void setup() {
-  Serial.begin(9600);
-  lastTime = millis();
-}
+## Hardware Required
+- Arduino board
+- Voltage divider circuit
+- Current sensor (ACS712 or similar)
+- Electric bike regenerative braking system
 
-float readVoltage() {
-  int val = analogRead(voltagePin);
-  return (val * 5.0 / 1023.0) * 11.0; // voltage divider scaling
-}
-
-float readCurrent() {
-  int val = analogRead(currentPin);
-  return (val * 5.0 / 1023.0) * 10.0; // example current scaling
-}
-
-void loop() {
-
-  float voltage = readVoltage();
-  float current = readCurrent();
-
-  unsigned long now = millis();
-  float dt = (now - lastTime) / 3600000.0; // hours
-  lastTime = now;
-
-  // Energy recovered (Wh)
-  float energy = voltage * current * dt;
-  recoveredEnergy += energy;
-
-  Serial.print("Voltage: ");
-  Serial.print(voltage);
-
-  Serial.print(" V  Current: ");
-  Serial.print(current);
-
-  Serial.print(" A  Recovered Energy: ");
-  Serial.print(recoveredEnergy);
-  Serial.println(" Wh");
-
-  delay(800);
-}
+## Author
+K.Viswanadh
